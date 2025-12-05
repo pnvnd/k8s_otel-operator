@@ -1,0 +1,24 @@
+mode: daemonset
+image:
+  repository: otel/opentelemetry-collector-k8s
+presets:
+  kubernetesAttributes:
+    enabled: true
+  kubeletMetrics:
+    enabled: true
+  logsCollection:
+    enabled: true
+config:
+  exporters:
+    otlphttp:
+      endpoint: "https://otlp.nr-data.net"
+      headers:
+        api-key: "api-key=XXXX....NRAL"
+  service:
+    pipelines:
+      traces:
+        exporters: [ otlphttp ]
+      metrics:
+        exporters: [ otlphttp ]
+      logs:
+        exporters: [ otlphttp ]

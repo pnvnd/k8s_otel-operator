@@ -1,0 +1,23 @@
+mode: deployment
+image:
+  repository: otel/opentelemetry-collector-k8s
+replicaCount: 1
+presets:
+  clusterMetrics:
+    enabled: true
+  kubernetesEvents:
+    enabled: true
+config:
+  exporters:
+    otlphttp:
+      endpoint: "https://otlp.nr-data.net"
+      headers:
+        api-key: "api-key=XXXX....NRAL"
+  service:
+    pipelines:
+      traces:
+        exporters: [ otlphttp ]
+      metrics:
+        exporters: [ otlphttp ]
+      logs:
+        exporters: [ otlphttp ]
